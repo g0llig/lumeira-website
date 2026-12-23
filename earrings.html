@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sırğalar – LUMEIRA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--em:#063D35;--gr:#0D7564;--mint:#B7DCCF;--cream:#F8F5EF;--gold:#C9A96E;--ink:#063D35;--bg:#F8F5EF;--card:#fff;--mint2:#DCEFE7}
+@media (prefers-color-scheme:dark){:root{--ink:#E9F3EE;--bg:#0A2C27;--card:#0F3A33;--mint2:#12453D}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-weight:300;line-height:1.65}
+h1,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1.05}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+.logo{font:400 26px 'Cormorant Garamond',serif;letter-spacing:.24em;display:flex;align-items:center;gap:8px}
+.logo svg{width:18px;height:18px}
+.logo img{width:30px;height:30px;object-fit:contain}
+.btn{display:inline-block;padding:13px 30px;border-radius:99px;background:var(--gr);color:#fff;font-weight:400;font-size:15px;transition:.3s}
+.btn:hover{background:var(--em);transform:translateY(-2px)}
+
+/* NAVBAR */
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1180px,calc(100% - 32px));z-index:50;border-radius:999px;color:#063D35;background:linear-gradient(105deg,rgba(190,228,218,.92),rgba(226,238,228,.92) 45%,rgba(238,222,190,.95));border:1px solid rgba(255,255,255,.75);box-shadow:0 22px 44px -20px rgba(6,61,53,.35),inset 0 1px 0 rgba(255,255,255,.85);backdrop-filter:blur(16px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 26px}
+.links{display:flex;gap:34px;font-size:15px}
+.links a{position:relative}
+.links a:after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--gold);transition:.3s}
+.links a:hover:after{width:100%}
+.ic{display:flex;align-items:center;gap:16px}
+.burger{display:none;background:none;border:0;color:inherit;font-size:28px;cursor:pointer}
+
+/* BAŞLIQ */
+.hero{
+  background:
+    linear-gradient(180deg,rgba(183,220,207,.15),rgba(248,245,239,.55)),
+    url("images/rings-herro.png") center/cover no-repeat;
+  padding:150px 0 50px;
+  text-align:center;
+}
+.hero h1{font-size:clamp(44px,7vw,84px);color:var(--ink)}
+.hero p{margin-top:12px;opacity:.8}
+.backbtn{display:inline-block;margin-bottom:22px;padding:10px 24px;border-radius:99px;border:1px solid var(--gold);font-size:15px;transition:.3s}
+.backbtn:hover{background:var(--gr);border-color:var(--gr);color:#fff}
+
+/* KARTLAR */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;padding:60px 0 90px}
+.card{background:var(--card);border-radius:30px;padding:12px;box-shadow:0 16px 40px -24px rgba(6,61,53,.45);animation:up .7s both;transition:transform .5s}
+.card:hover{transform:translateY(-6px)}
+.ci{position:relative;aspect-ratio:4/5;border-radius:22px;overflow:hidden;background:linear-gradient(160deg,var(--mint),var(--cream));display:grid;place-items:center}
+.ci svg{width:64px;height:64px;opacity:.45}
+.ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.card:hover .ci img{transform:scale(1.07)}
+.card h3{font-size:30px;margin:20px 10px 6px}
+.card p{margin:0 10px 14px;font-size:15px;opacity:.8}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:0 10px 12px}
+.tags span{padding:4px 13px;border-radius:99px;font-size:12px;border:1px solid currentColor;opacity:.85}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* FOOTER */
+.ft{position:relative;overflow:hidden;margin-top:40px;padding:90px 0 0;text-align:left;font-size:15px;background:linear-gradient(180deg,var(--mint2),var(--mint) 70%,#8FC4B3);color:#063D35}
+.ft-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.ft:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--bg) 0%,transparent 30%)}
+.ft-in{position:relative;z-index:2;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.ft h4{font:400 30px 'Cormorant Garamond',serif;margin:18px 0 10px}
+.ft h5{font:500 15px Montserrat,sans-serif;margin-bottom:16px}
+.ft a:not(.btn):not(.logo){display:block;margin-bottom:10px;opacity:.85;transition:.3s}
+.ft a:not(.btn):not(.logo):hover{opacity:1;color:var(--gr);transform:translateX(3px)}
+.ft-brand p{max-width:340px;margin-bottom:22px}
+.ft .cp{font-size:13px;opacity:.7;margin:26px 0 0}
+.ft-word{position:relative;z-index:2;font:500 clamp(90px,20vw,300px)/.9 'Cormorant Garamond',serif;text-align:center;letter-spacing:.04em;margin:20px 0 -.14em;white-space:nowrap;background:linear-gradient(95deg,#FFFFFF 0%,#F8F5EF 30%,#E3F1EA 60%,#F3E9D2 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 22px rgba(6,61,53,.28))}
+
+/* TELEFON */
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}}
+@media(max-width:860px){.links{position:absolute;top:70px;left:0;right:0;flex-direction:column;gap:18px;padding:24px;border-radius:26px;background:linear-gradient(105deg,#CFE9E0,#EFE3C8);display:none}.links.open{display:flex}.burger{display:block}.ic .btn{display:none}header{border-radius:34px}.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.ft:before{background:linear-gradient(180deg,var(--bg) 0%,transparent 18%)}
+.ft-word{
+  background:linear-gradient(180deg,#FFFFFF 0%,#EAF5EF 55%,#C6E2D6 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(6,61,53,.6)) drop-shadow(0 12px 28px rgba(6,61,53,.65));
+}
+.hero{position:relative;padding-bottom:110px}
+.hero::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:180px;
+  background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--bg) 70%,transparent) 55%,var(--bg) 100%);
+  pointer-events:none;
+}
+.hero .wrap{position:relative;z-index:1}
+.grid{grid-template-columns:repeat(4,1fr);gap:26px 20px}
+.card{background:var(--card);border-radius:16px;padding:0;overflow:hidden;box-shadow:0 12px 30px -22px rgba(6,61,53,.5)}
+.card:hover{transform:translateY(-5px)}
+.ci{aspect-ratio:1/1.05;border-radius:0;background:var(--mint2)}
+.card .nm{padding:18px 20px 2px;font:600 14px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.card .sb{padding:0 20px 20px;font-size:14px;opacity:.75}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}}
+/* ===== QIZILI ÇƏRÇİVƏLİ KARTLAR ===== */
+
+/* Şəbəkə */
+.grid{
+  grid-template-columns:repeat(4,1fr);
+  gap:56px 34px;
+  padding:70px 0 100px;
+}
+
+/* Kartın özü: arxa fon və kölgə yoxdur, yalnız şəkil və yazı */
+.card{
+  position:relative;
+  background:none;
+  padding:0;
+  border-radius:0;
+  box-shadow:none;
+  text-align:center;
+  overflow:visible;
+  transition:transform .6s cubic-bezier(.22,1,.36,1);
+}
+.card:hover{transform:translateY(-6px)}
+
+/* Şəkil sahəsi */
+.ci{
+  position:relative;
+  aspect-ratio:4/5;
+  margin:12px 12px 0;
+  border-radius:4px;
+  background:linear-gradient(160deg,var(--mint),var(--cream));
+  overflow:visible;               /* ofset kölgə və küncləklər görünsün */
+  box-shadow:12px 12px 0 var(--mint);   /* nanə rəngli ofset kölgə */
+  outline:1px solid var(--gold);        /* qızılı çərçivə */
+  outline-offset:9px;
+  transition:box-shadow .5s,transform .5s;
+}
+.card:hover .ci{
+  box-shadow:6px 6px 0 var(--gold);     /* üstünə gələndə kölgə qızılı olur */
+  transform:translate(4px,4px);
+}
+
+/* Şəklin özü: çərçivənin içində kəsilir */
+.ci img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:4px;
+  transition:transform .9s;
+}
+.card:hover .ci img{transform:scale(1.05)}
+
+/* Şəkil olmayanda görünən brilyant ikonu */
+.ci svg{
+  width:58px;
+  height:58px;
+  opacity:.5;
+  position:relative;
+  z-index:0;
+}
+
+/* Çərçivənin dörd küncündə qızılı nöqtələr */
+.card::before,
+.card::after{
+  content:"";
+  position:absolute;
+  width:9px;
+  height:9px;
+  background:var(--gold);
+  transform:rotate(45deg);
+  z-index:2;
+  transition:.5s;
+}
+.card::before{top:1px;left:1px}
+.card::after{top:1px;right:1px}
+.card:hover::before{left:-3px;top:-3px}
+.card:hover::after{right:-3px;top:-3px}
+
+/* Ad */
+.card .nm{
+  margin:38px 6px 6px;
+  font:italic 400 26px/1.15 'Cormorant Garamond',serif;
+  letter-spacing:0;
+  text-transform:none;
+  color:var(--ink);
+}
+
+/* Adın altında nazik xətt */
+.card .nm::after{
+  content:"";
+  display:block;
+  width:34px;
+  height:1px;
+  margin:12px auto 0;
+  background:var(--gold);
+  transition:width .5s;
+}
+.card:hover .nm::after{width:64px}
+
+/* Alt yazı (teqlər) */
+.card .sb{
+  padding:0 6px;
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--gr);
+  opacity:1;
+}
+
+/* Planşet */
+@media(max-width:1000px){
+  .grid{grid-template-columns:repeat(3,1fr);gap:48px 28px}
+}
+
+/* Telefon */
+@media(max-width:700px){
+  .grid{grid-template-columns:1fr 1fr;gap:42px 22px;padding:50px 0 80px}
+  .ci{margin:8px 8px 0;box-shadow:8px 8px 0 var(--mint);outline-offset:6px}
+  .card .nm{font-size:21px;margin-top:30px}
+  .card .sb{font-size:10px;letter-spacing:.1em}
+}
+
+/* Qaranlıq rejim */
+@media (prefers-color-scheme:dark){
+  .ci{box-shadow:12px 12px 0 rgba(183,220,207,.18)}
+  .card .sb{color:var(--mint)}
+}
+
+/* Hərəkəti azaltmaq istəyənlər üçün */
+@media (prefers-reduced-motion:reduce){
+  .card,.ci,.ci img,.card::before,.card::after,.card .nm::after{transition:none}
+}
+/* Enli düz navbar (ana səhifə ilə eyni) */
+header{
+  top:0;
+  left:0;
+  right:0;
+  width:auto;
+  transform:none;
+  border-radius:0;
+  border:0;
+  color:var(--ink);
+  background:color-mix(in srgb,var(--bg) 80%,transparent);
+  box-shadow:none;
+  backdrop-filter:blur(14px);
+}
+.nav{
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 24px;
+  height:72px;
+}
+@media(max-width:860px){
+  header{border-radius:0}
+  .links{
+    top:72px;
+    border-radius:0;
+    background:var(--bg);
+    box-shadow:none;
+  }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="gem" viewBox="0 0 100 100"><path d="M28 24h44l18 22-40 44L10 46z" fill="var(--mint)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M10 46h80M28 24l22 22 22-22M50 46v44M30 46l20 44 20-44" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/></symbol></defs></svg>
+
+<header><div class="nav">
+<a href="index.html#home" class="logo"><img src="images/Prismatic Brilliant-Cut Diamond.png" alt="" onerror="this.outerHTML='<svg viewBox=&quot;0 0 24 24&quot;><path d=&quot;M6 3h12l4 6-10 12L2 9z&quot; fill=&quot;#C9A96E&quot;/></svg>'">LUMEIRA</a>
+<nav class="links" id="links"><a href="index.html#home">Əsas səhifə</a><a href="index.html#collections">Kolleksiya</a><a href="index.html#about">Haqqımızda</a><a href="index.html#journal">Geri dönüşlər</a><a href="#contact">Əlaqə</a></nav>
+<div class="ic"><a class="btn" href="index.html#collections">İndi kəşf et!</a><button class="burger" id="bg" aria-label="Menu">☰</button></div>
+</div></header>
+
+<section class="hero">
+  <div class="wrap">
+    <a class="backbtn" href="index.html?c=rings#collections">← Geri qayıt</a>
+    <h1>Sırğalar</h1>
+    <p id="count"></p>
+  </div>
+</section>
+
+<main class="wrap"><div class="grid" id="grid"></div></main>
+
+<footer class="ft" id="contact">
+<img class="ft-bg" src="images/rings-herro.png" alt="" onerror="this.remove()">
+<div class="wrap ft-in">
+<div class="ft-brand"><a href="#home" class="logo"><img src="images/Prismatic Brilliant-Cut Diamond.png" alt="">LUMEIRA</a><h4>Sənin zinətin, sənin hekayən</h4><p>Lumeira əl işi qızıl və sertifikatlı daşlardan hazırlanmış incə zinət əşyaları təqdim edir. Hər parça həyatın xüsusi anları üçündür.</p><a class="btn" href="index.html#collections">Kolleksiyalara bax</a><p class="cp">© 2026 Lumeira. Bütün hüquqlar qorunur.</p></div>
+<div><h5>Menyu</h5><a href="index.html#home">Əsas səhifə</a><a href="index.html#collections">Kolleksiya</a><a href="index.html#about">Haqqımızda</a><a href="index.html#journal">Geri dönüşlər</a></div>
+<div><h5>Kolleksiyalar</h5><a href="rings.html">Üzüklər</a><a href="necklaces.html">Boyunbağılar</a><a href="earrings.html">Sırğalar</a><a href="bracelets.html">Qolbaqlar</a><a href="pendants.html">Asmalar</a></div>
+<div><h5>Əlaqə</h5><a href="mailto:info@lumeira.az">info@lumeira.az</a><a href="tel:+994000000000">+994 00 000 00 00</a><a href="#contact">Bakı, Azərbaycan</a></div>
+</div>
+<div class="ft-word" aria-hidden="true">Lumeira</div>
+</footer>
+
+<script>
+document.getElementById('bg').onclick=function(){document.getElementById('links').classList.toggle('open')};
+
+/* HƏR ÜZÜK: [ad, təsvir, teqlər, şəkil yolu]
+   Şəkil yoxdursa, sonuncu dırnağı boş burax: '' */
+var P=[
+['Yarpaqlı Sallanan Sırğa','A single stone resting close to the collarbone.','YARPAQ FİQURU · QAŞ DETALLARI · SALLANAN MODEL','images/sirga1.avif'],
+['Klassik Halqa Sırğa','Two fine chains of different lengths worn as one piece.','HALQA FORMASI · QIZIL · MİNİMALİST DİZAYN','images/sirga2.avif'],
+['Qaşlı Halqa Sırğa','A teardrop emerald on a delicate chain.','HALQA MODELİ · QAŞ İŞLƏMƏSİ · QIZIL','images/sirga3.webp'],
+['Dördyarpaqlı Qaşlı Sırğa','An ultra-fine chain that disappears on the skin.','GÜL FORMASI · PARLAQ QAŞLAR · MİNİMALİST MODEL','images/sirga4.avif'],
+['Asma Daşlı Sırğa','Tiny stones set in a scattered, starry line.','İKİLİ DAŞ · ASMA MODEL · DEKORATİV DETALLAR','images/sirga5.webp'],
+['Kiçik Halqa Sırğa','A single pearl on a hair-thin gold chain.','NAZİK HALQA · QIZIL · GÜNDƏLİK DİZAYN','images/sirga6.jpg'],
+['Güllü Sallanan Sırğa','A close-fitting chain with a row of small stones.','GÜL FORMASI · DAMLA QAŞ · SALLANAN MODEL','images/sirga7.avif'],
+['İkili Sırğa Dəsti','Two fine chains of different lengths worn as one piece.','HALQA SIRĞA · MİNİ QAŞLI SIRĞA · İKİLİ KOMPLEKT','images/sirga8.webp'],
+['Yaşıl Qaşlı Klassik Sırğa','Three stones falling in a soft line.','YAŞIL QAŞLAR · GÜL FORMASI · QIZIL DETALLAR','images/sirga9.webp'],
+['Damla Qaşlı Sallanan Sırğa','A slim gold bar on a delicate chain.','DAMLA FORMALI QAŞ · SALLANAN MODEL · QIZIL','images/sirga10.webp'],
+['Təkqaşlı Halqa Sırğa','A deep blue stone in a polished gold frame.','HALQA FORMASI · MİNİ QAŞ · QIZIL','images/sirga11.avif'],
+['Damla Qaşlı Qızıl Sırğa','A twisted gold rope chain with a secure clasp.','DAMLA QAŞ · HALQA BAĞLAMA · QIZIL','images/sirga12.avif'],
+['Çoxdaşlı Sallanan Sırğa','A tiny engraved letter on a fine chain.','BİR NEÇƏ QAŞ · UZUN SALLANAN MODEL · ZƏRİF DİZAYN','images/sirga13.avif'],
+['Kiçik Kulonlu Sırğa','A round mint stone circled by gold.','MİNİ HALQA · ASMA QAŞ · GÜNDƏLİK MODEL','images/sirga14.avif'],
+['Klassik Halqa Sırğa','A long chain that can be worn single or doubled.','DÜZ HALQA · QIZIL RƏNG · SADƏ DİZAYN','images/sirga15.avif']
+];
+function miss(el){var b=document.createElement('b');b.textContent='Tapılmadı: '+el.getAttribute('src');b.style.cssText='position:absolute;left:8px;right:8px;top:8px;z-index:3;color:#b00020;font-size:12px;background:#fff;padding:6px;border-radius:8px;word-break:break-all';el.replaceWith(b)}
+document.getElementById('count').textContent=P.length+' məhsul';
+document.getElementById('grid').innerHTML=P.map(function(it,i){
+  var im=it[3]?'<img src="'+it[3]+'" alt="'+it[0]+'" loading="lazy" onerror="miss(this)">':'';
+  var tg=it[2].split(',').map(function(t){return '<span>'+t+'</span>'}).join('');
+  return '<article class="card" style="animation-delay:'+(i*0.04)+'s"><div class="ci"><svg><use href="#gem"/></svg>'+im+'</div><div class="nm">'+it[0]+'</div><div class="sb">'+it[2].split(',').slice(0,2).join(' · ')+'</div></article>';
+}).join('');
+</script>
+</body>
+</html>

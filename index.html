@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LUMEIRA – Fine Jewelry</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--em:#063D35;--gr:#0D7564;--mint:#B7DCCF;--cream:#F8F5EF;--white:#fff;--gold:#C9A96E;--mint2:#DCEFE7;--ink:#063D35;--bg:#F8F5EF;--card:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#E9F3EE;--bg:#0A2C27;--card:#0F3A33;--mint2:#12453D}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,sans-serif;font-weight:300;line-height:1.65;overflow-x:hidden}
+h1,h2,h3,.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;line-height:1.05}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:auto;padding:0 24px}
+section{position:relative}
+.btn{display:inline-block;padding:13px 30px;border-radius:99px;background:var(--gr);color:#fff;font-weight:400;font-size:15px;border:1px solid var(--gr);transition:.3s;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--em);transform:translateY(-2px)}
+.btn.o{background:none;color:var(--ink);border-color:currentColor}
+.btn.o:hover{background:var(--em);color:#fff}
+.btn.g{background:var(--gold);border-color:var(--gold);color:var(--em)}
+.btn.g:hover{background:#fff}
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 80%,transparent);padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;letter-spacing:.24em;display:flex;align-items:center;gap:8px}
+.logo svg{width:18px;height:18px;fill:var(--gold)}
+.links{display:flex;gap:34px;font-size:15px}
+.links a{position:relative}.links a:after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:0;background:var(--gold);transition:.3s}.links a:hover:after{width:100%}
+.burger{display:none;background:none;border:0;color:inherit;font-size:28px;cursor:pointer}
+@media(max-width:860px){.links{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:18px;padding:24px;background:var(--bg);display:none}.links.open{display:flex}.burger{display:block}.nav .btn{display:none}}
+/* hero */
+.hero{min-height:100vh;display:grid;align-items:center;padding:110px 0 90px;background:linear-gradient(160deg,var(--mint) 0%,var(--mint2) 55%,var(--bg) 100%);overflow:hidden}
+.blob{position:absolute;border-radius:58% 42% 63% 37%/45% 55% 45% 55%;will-change:transform}
+.b1{width:520px;height:520px;background:var(--gr);opacity:.22;left:-160px;top:60px}
+.b2{width:460px;height:460px;background:var(--gold);opacity:.28;right:-120px;bottom:40px;border-radius:40% 60% 35% 65%/55% 40% 60% 45%}
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;position:relative}
+.hero h1{font-size:clamp(54px,8vw,104px);color:var(--em)}
+.hero h1 em{font-style:italic;color:var(--gr)}
+.hero p{max-width:420px;margin:22px 0 34px;font-size:18px;color:var(--em)}
+.hbtns{display:flex;gap:14px;flex-wrap:wrap}
+.arch{position:relative;height:min(70vh,600px);border-radius:999px 999px 40px 40px;background:linear-gradient(180deg,var(--em),var(--gr));box-shadow:0 40px 80px -30px rgba(6,61,53,.5);display:grid;place-items:center;overflow:hidden}
+.arch svg.big{width:78%}
+.fl{position:absolute;width:54px;filter:drop-shadow(0 8px 12px rgba(6,61,53,.3))}
+@media(max-width:860px){.hgrid{grid-template-columns:1fr}.arch{height:440px;max-width:380px;margin:auto}}
+.wave{position:absolute;bottom:-1px;left:0;width:100%;height:70px;display:block}
+.ic{display:flex;align-items:center;gap:20px}.ic svg{width:23px;height:23px;fill:none;stroke:var(--ink);stroke-width:1.7;cursor:pointer}.ic .btn{padding:14px 34px;font-weight:500}
+@media(max-width:860px){.ic .btn{display:none}}
+/* hero 2 */
+img:not([src]),img[src=""]{display:none}
+.hero2{position:relative;min-height:100vh;background:var(--bg);overflow:hidden;display:flex;align-items:center;padding:120px 0 90px}
+.mintblob{position:absolute;left:-8%;bottom:-5%;width:62%;height:36%;background:var(--mint);opacity:.55;border-radius:60% 40% 0 0/100% 100% 0 0}
+.pnl{position:absolute;right:0;top:72px;width:44vw;height:calc(100% - 150px);border-radius:240px 0 160px 0;overflow:hidden;background:linear-gradient(160deg,#3B6B66,#0B2E2A)}
+.pnl img,.arch2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.arch2{position:absolute;left:54vw;width:min(30vw,520px);top:130px;bottom:-1px;padding:0;border-radius:999px 999px 0 0;background:none;box-shadow:0 30px 70px -30px rgba(6,61,53,.5)}
+.arch2 .ph{position:relative;height:100%;border-radius:999px 999px 0 0;overflow:hidden;background:linear-gradient(180deg,#EBCFA8,#B98A5A)}
+.chip{position:absolute;left:-16%;bottom:60px;background:#fff;color:#063D35;border-radius:22px;padding:18px 22px;box-shadow:0 20px 40px -20px rgba(6,61,53,.5)}
+.chip b{display:block;font:400 30px 'Cormorant Garamond',serif}.chip span{font-size:14px;color:#0D7564}
+.txt2{position:relative;z-index:2;max-width:52vw}
+.eyebrow{display:flex;align-items:center;gap:14px;letter-spacing:.3em;font-size:14px;font-weight:400;color:var(--ink);margin-bottom:26px}
+.eyebrow:before{content:"";width:40px;height:1px;background:var(--gold)}
+.hero2 h1{font-size:clamp(54px,7.6vw,112px);color:var(--ink)}
+.hero2 h1 em{font-style:italic;color:var(--gr)}
+.hero2 p{margin:26px 0 38px;font-size:19px;opacity:.8;max-width:480px}
+.btn.big{display:inline-flex;align-items:center;gap:12px;padding:20px 40px;font-size:17px;font-weight:500}
+.btn.pl{background:var(--bg);color:var(--ink);border:1px solid var(--gold);padding:12px 36px 12px 14px}
+.btn.pl:hover{background:var(--bg);color:var(--ink)}
+.play{width:38px;height:38px;border-radius:50%;background:var(--gr);display:grid;place-items:center}.play svg{width:14px;height:14px;fill:#fff}
+.fl2{position:absolute;width:56px;z-index:3;filter:drop-shadow(0 10px 14px rgba(6,61,53,.35))}
+@media(max-width:860px){.hero2{display:block;padding:100px 0 0}.txt2{max-width:none}.pnl{top:auto;bottom:0;width:72vw;height:480px;border-radius:140px 0 0 0}.arch2{position:relative;left:auto;top:auto;bottom:auto;width:min(78vw,340px);height:470px;margin:40px auto 0}.chip{left:-6%}.fl2{display:none}.mintblob{height:20%}}
+.hero2 .txt2{margin:0 0 0 7.5vw;padding:0;max-width:46vw;text-align:left}
+.hero2 h1{font-size:clamp(46px,5.6vw,104px)}
+.hero2 .arch2{left:56vw}
+.hero2 .fl2:nth-of-type(1){left:50vw}
+@media(max-width:860px){.hero2 .txt2{margin:0 auto;padding:0 24px;max-width:none}.hero2 h1{font-size:clamp(46px,13vw,80px)}.hero2 .arch2{left:auto}}
+.cat.on i{outline:3px solid var(--gold);outline-offset:4px}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 24px}.cbar b{font:400 32px 'Cormorant Garamond',serif}.cbar span{opacity:.7}.cbar .btn{margin-left:auto;padding:9px 22px;font-size:14px}
+/* categories */
+.cats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:34px 0 10px}
+.cat{display:flex;flex-direction:column;align-items:center;gap:10px;width:112px;font-size:15px}
+.cat i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;transition:.4s}
+.cat:nth-child(1) i{background:var(--mint)}.cat:nth-child(2) i{background:#EBDDBE}.cat:nth-child(3) i{background:var(--gr)}.cat:nth-child(4) i{background:var(--mint2)}.cat:nth-child(5) i{background:var(--gold)}
+.cat svg{width:46px;height:46px}
+.cat i{overflow:hidden}
+.cat i img{width:100%;height:100%;object-fit:cover}
+.cat:hover i{transform:rotate(-10deg) scale(1.1)}
+/* head */
+.head{text-align:center;max-width:620px;margin:0 auto 60px}
+.head h2{font-size:clamp(40px,5.5vw,68px)}
+.head p{margin-top:16px;opacity:.8}
+.pad{padding:100px 0}
+/* collections */
+.col{display:grid;grid-template-columns:1fr 1fr;align-items:center;margin-bottom:28px;border-radius:44px;overflow:hidden}
+.col:nth-child(even) .art{order:2}
+.art{min-height:420px;display:grid;place-items:center;position:relative;overflow:hidden}
+.art svg{width:min(62%,300px);transition:transform .8s}
+.col:hover .art svg{transform:scale(1.08) rotate(-3deg)}
+.art:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.22);left:-80px;top:-80px}
+.txt{padding:52px 56px}
+.txt h3{font-size:clamp(36px,4vw,54px);margin-bottom:12px}
+.txt p{max-width:420px;margin-bottom:20px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tags span{padding:5px 15px;border-radius:99px;font-size:13px;border:1px solid currentColor}
+.c1{background:var(--mint)}.c1 .art{background:var(--gr)}.c1 .txt{color:var(--em)}
+.c2{background:var(--em);color:#fff}.c2 .art{background:var(--gold)}
+.c3{background:#EBDDBE}.c3 .art{background:var(--em)}.c3 .txt{color:var(--em)}
+.c4{background:var(--gr);color:#fff}.c4 .art{background:var(--mint)}
+@media(max-width:860px){.col{grid-template-columns:1fr}.col:nth-child(even) .art{order:0}.txt{padding:36px 28px}.art{min-height:300px}}
+/* gallery */
+.gal{background:var(--mint2)}
+.mos{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:300px;gap:16px}
+.tile{border-radius:28px;display:grid;place-items:center;overflow:hidden;transition:.5s}
+.tile svg{width:58%;max-height:80%}
+.tile:hover{transform:translateY(-6px) rotate(-1deg)}
+.tile.w{grid-column:span 2}.tile.h{grid-row:span 2}
+@media(max-width:860px){.mos{grid-template-columns:repeat(2,1fr)}}
+/* story */
+.story{background:var(--em);color:#fff;overflow:hidden}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.sph{aspect-ratio:1;border-radius:60px 60px 60px 180px;background:linear-gradient(145deg,var(--mint),var(--gold));display:grid;place-items:center}
+.sph svg{width:60%}
+.story h2{font-size:clamp(40px,5vw,64px);margin-bottom:18px}
+.story p{opacity:.85;max-width:460px;margin-bottom:28px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px;border-top:1px solid rgba(201,169,110,.5);padding-top:28px}
+.stats b{display:block;font:400 42px 'Cormorant Garamond',serif;color:var(--gold)}
+.stats span{font-size:13px;opacity:.8}
+@media(max-width:860px){.sg{grid-template-columns:1fr}}
+/* process */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.step{background:var(--card);border-radius:32px;padding:38px 30px;box-shadow:0 14px 40px -22px rgba(6,61,53,.4);border-top:6px solid var(--gold)}
+.step:nth-child(2){border-color:var(--gr);margin-top:30px}.step:nth-child(3){border-color:var(--mint)}
+.step h3{font-size:30px;margin:12px 0 8px}
+.step svg{width:44px;height:44px}
+@media(max-width:860px){.steps{grid-template-columns:1fr}.step:nth-child(2){margin-top:0}}
+/* reviews */
+.rev{background:linear-gradient(180deg,var(--bg),var(--mint2))}
+.rg{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.rc{background:var(--card);border-radius:32px;padding:34px;box-shadow:0 14px 40px -22px rgba(6,61,53,.4)}
+.rc:nth-child(2){margin-top:34px;background:var(--gr);color:#fff}
+.rc .st{color:var(--gold);letter-spacing:3px}
+.rc p{font:400 21px/1.4 'Cormorant Garamond',serif;margin:14px 0 20px}
+.who{display:flex;align-items:center;gap:12px;font-size:14px}
+.who i{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--mint),var(--gold))}
+@media(max-width:860px){.rg{grid-template-columns:1fr}.rc:nth-child(2){margin-top:0}}
+/* contact */
+.news{margin:0 24px 60px;border-radius:50px;background:var(--em);color:#fff;padding:70px 24px;overflow:hidden;position:relative;max-width:1200px;margin-inline:auto}
+.news .in{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;position:relative}
+.news h2{font-size:clamp(38px,5vw,60px)}
+.news p{opacity:.8;margin:12px 0 26px}
+form{display:flex;gap:10px;flex-wrap:wrap;max-width:460px}
+input{flex:1;min-width:200px;padding:13px 22px;border-radius:99px;border:0;background:rgba(255,255,255,.12);color:#fff;font:inherit;outline:none}
+input::placeholder{color:rgba(255,255,255,.55)}input:focus{box-shadow:0 0 0 1px var(--gold)}
+#msg{margin-top:12px;color:var(--mint);min-height:24px}
+.news svg.gm{width:200px;margin:auto;display:block;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px) rotate(4deg)}}
+@media(max-width:860px){.news .in{grid-template-columns:1fr}.news{margin:0 16px 40px;border-radius:36px}}
+footer{padding:36px 0 50px;text-align:center;font-size:14px}
+footer .links{justify-content:center;position:static;display:flex;margin:18px 0}
+@media(max-width:860px){footer .lin  ks{flex-direction:row;flex-wrap:wrap;gap:20px;padding:0;background:none}}
+/* reveal */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s,transform .9s cubic-bezier(.22,1,.36,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sph{overflow:hidden}
+.sph video{width:100%;height:100%;object-fit:cover;display:block}
+.tile img{width:100%;height:100%;object-fit:cover}
+@media(min-width:861px){.tile.t7{grid-column:1;grid-row:3}}
+.logo img{width:24px;height:24px;object-fit:contain}
+.ft{position:relative;overflow:hidden;margin-top:60px;padding:90px 0 0;text-align:left;font-size:15px;background:linear-gradient(180deg,var(--mint2),var(--mint) 70%,#8FC4B3);color:var(--em)}
+.ft-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.ft:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--bg) 0%,transparent 35%,transparent 60%,color-mix(in srgb,var(--bg) 85%,transparent) 100%)}
+.ft-in{position:relative;z-index:2;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+.ft h4{font:400 30px 'Cormorant Garamond',serif;margin:18px 0 10px}
+.ft h5{font:500 15px Montserrat,sans-serif;margin-bottom:16px}
+.ft a:not(.btn):not(.logo){display:block;margin-bottom:10px;opacity:.85;transition:.3s}
+.ft a:not(.btn):not(.logo):hover{opacity:1;color:var(--gr);transform:translateX(3px)}
+.ft-brand p{max-width:340px;margin-bottom:22px}
+.ft .cp{font-size:13px;opacity:.7;margin:26px 0 0}
+.ft-word{position:relative;z-index:2;font:500 clamp(90px,20vw,300px)/.8 'Cormorant Garamond',serif;text-align:center;color:rgba(248,245,239,.92);letter-spacing:.04em;margin-top:40px;transform:translateY(18%);white-space:nowrap}
+@media(max-width:860px){.ft-in{grid-template-columns:1fr 1fr}.ft-brand{grid-column:1/-1}}
+.ft-word{
+  background:linear-gradient(95deg,#FFFFFF 0%,#F8F5EF 30%,#E3F1EA 60%,#F3E9D2 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 6px 22px rgba(6,61,53,.28)) drop-shadow(0 1px 2px rgba(6,61,53,.22));
+}
+.ft-word{
+  transform:none;
+  line-height:1.05;
+  margin-top:20px;
+  padding-bottom:30px;
+}
+.ft{padding-bottom:0}
+.moments{background:var(--bg)}
+.mom-head{text-align:center;max-width:640px;margin:0 auto 64px}
+.eyebrow2{letter-spacing:.3em;font-size:13px;font-weight:400;color:var(--gr)}
+.mom-head h2{font-size:clamp(40px,5.5vw,68px);margin:12px 0 14px}
+.mom-head em{font-style:italic;color:var(--gr)}
+.mom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;align-items:start}
+.mom{display:block}
+.mom:nth-child(2),.mom:nth-child(4){margin-top:56px}
+.mom-img{position:relative;aspect-ratio:3/4;border-radius:999px 999px 28px 28px;overflow:hidden;background:linear-gradient(165deg,var(--tone),var(--cream));outline:1px solid rgba(201,169,110,.7);outline-offset:8px;box-shadow:0 24px 50px -28px rgba(6,61,53,.45);transition:transform .6s}
+.mom-img svg{position:absolute;left:50%;top:48%;width:64px;height:64px;transform:translate(-50%,-50%);opacity:.5}
+.mom-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.mom-n{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;background:var(--gold);color:var(--em);display:grid;place-items:center;font:500 15px Montserrat,sans-serif;z-index:2}
+.mom:hover .mom-img{transform:translateY(-10px)}
+.mom:hover .mom-img img{transform:scale(1.08)}
+.mom h3{font-size:32px;margin:30px 0 8px;text-align:center}
+.mom p{max-width:240px;margin:0 auto;text-align:center;font-size:15px;opacity:.8}
+@media(max-width:860px){.mom-grid{grid-template-columns:1fr 1fr}.mom:nth-child(2),.mom:nth-child(4){margin-top:0}}
+.logo img{width:30px;height:30px;object-fit:contain}
+.moments{background:var(--bg)}
+.mom-head{text-align:center;max-width:640px;margin:0 auto 64px}
+.eyebrow2{letter-spacing:.3em;font-size:13px;font-weight:400;color:var(--gr)}
+.mom-head h2{font-size:clamp(40px,5.5vw,68px);margin:12px 0 14px}
+.mom-head em{font-style:italic;color:var(--gr)}
+.mom-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start;max-width:960px;margin:0 auto}
+.mom{display:block;min-width:0}
+.mom:nth-child(2),.mom:nth-child(4){margin-top:40px}
+.mom-img{position:relative;width:100%;aspect-ratio:3/4;border-radius:999px 999px 24px 24px;overflow:hidden;background:linear-gradient(165deg,var(--tone),var(--cream));outline:1px solid rgba(201,169,110,.7);outline-offset:6px;box-shadow:0 24px 50px -28px rgba(6,61,53,.45)}
+.mom-img svg{position:absolute;left:50%;top:48%;width:48px;height:48px;transform:translate(-50%,-50%);opacity:.5;z-index:0}
+.mom-img img,.mom-img video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .9s}
+.mom:hover .mom-img img,.mom:hover .mom-img video{transform:scale(1.06)}
+.mom-n{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--em);display:grid;place-items:center;font:500 13px Montserrat,sans-serif;z-index:2}
+.mom h3{font-size:26px;margin:24px 0 6px;text-align:center}
+.mom p{max-width:200px;margin:0 auto;text-align:center;font-size:14px;opacity:.8}
+@media(max-width:860px){.mom-grid{grid-template-columns:1fr 1fr}.mom:nth-child(2),.mom:nth-child(4){margin-top:0}}
+.faq{background:linear-gradient(180deg,var(--bg),var(--mint2))}
+.faq-head{text-align:center;max-width:600px;margin:0 auto 56px}
+.faq-head h2{font-size:clamp(40px,5.5vw,64px);margin:12px 0 14px}
+.faq-head em{font-style:italic;color:var(--gr)}
+.faq-list{max-width:860px;margin:0 auto;display:grid;gap:16px}
+.q{background:var(--card);border-radius:28px;border-left:6px solid var(--gold);box-shadow:0 14px 40px -24px rgba(6,61,53,.4);overflow:hidden;transition:background .4s,transform .4s}
+.q:nth-child(2){border-color:var(--gr)}.q:nth-child(3){border-color:var(--mint)}.q:nth-child(4){border-color:var(--em)}
+.q:hover{transform:translateY(-3px)}
+.q[open]{background:var(--mint2)}
+.q summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 30px;font:400 27px/1.2 'Cormorant Garamond',serif}
+.q summary::-webkit-details-marker{display:none}
+.q summary i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--mint);color:var(--em);display:grid;place-items:center;font:300 26px/1 Montserrat,sans-serif;font-style:normal;transition:.4s}
+.q[open] summary i{transform:rotate(45deg);background:var(--gold)}
+.q .a{padding:0 30px 28px;max-width:700px;opacity:.85;animation:qa .5s}
+@keyframes qa{from{opacity:0;transform:translateY(-8px)}to{opacity:.85;transform:none}}
+@media(max-width:860px){.q summary{font-size:21px;padding:20px}.q .a{padding:0 20px 22px}}
+.faq{
+  background:
+    linear-gradient(180deg,rgba(248,245,239,.55),rgba(220,239,231,.45)),
+    url("images/background.png") center/cover no-repeat;
+}
+.faq::before{
+  content:"";
+  position:absolute;
+  inset:0 0 auto 0;
+  height:260px;
+  background:linear-gradient(180deg,var(--bg) 0%,rgba(248,245,239,.65) 40%,transparent 100%);
+  pointer-events:none;
+  z-index:0;
+}
+.faq .wrap{position:relative;z-index:1}
+.faq::after{
+  content:"";
+  position:absolute;
+  inset:auto 0 0 0;
+  height:260px;
+  background:linear-gradient(0deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 65%,transparent) 40%,transparent 100%);
+  pointer-events:none;
+  z-index:0;
+}
+.ld-lock{overflow:hidden}
+#loader{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#0D7564 0%,#063D35 70%);color:#F8F5EF;transition:transform 1s cubic-bezier(.76,0,.24,1),border-radius 1s}
+#loader.done{transform:translateY(-100%);border-radius:0 0 50% 50%/0 0 9vh 9vh}
+.ld-in{text-align:center;width:min(320px,80vw)}
+.ld-gem{width:76px;height:76px;margin:0 auto 24px;display:block;filter:drop-shadow(0 0 18px rgba(201,169,110,.45))}
+.ld-gem path:first-child{stroke-dasharray:1;stroke-dashoffset:1;animation:ldDraw 2s ease forwards}
+.ld-gem path:nth-child(2){opacity:0;animation:ldFade .9s 1.2s forwards}
+.ld-word{display:flex;justify-content:center;font:400 clamp(34px,8vw,52px)/1 'Cormorant Garamond',serif;letter-spacing:.28em;margin-right:-.28em}
+.ld-word span{opacity:0;transform:translateY(14px);animation:ldUp .8s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*.08s + .4s)}
+.ld-tag{margin-top:14px;font:300 11px Montserrat,sans-serif;letter-spacing:.5em;color:#B7DCCF;opacity:0;animation:ldFade 1s 1.2s forwards}
+.ld-bar{margin:34px auto 14px;height:1px;background:rgba(183,220,207,.25);overflow:hidden}
+.ld-bar i{display:block;height:100%;background:linear-gradient(90deg,#C9A96E,#F0DDB0);transform:scaleX(0);transform-origin:left}
+.ld-num{font:400 28px 'Cormorant Garamond',serif;color:#C9A96E}
+.ld-num small{font-size:14px;margin-left:2px}
+@keyframes ldDraw{to{stroke-dashoffset:0}}
+@keyframes ldFade{to{opacity:.8}}
+@keyframes ldUp{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.ld-word span,.ld-tag{opacity:1;transform:none}.ld-gem path:first-child{stroke-dashoffset:0}.ld-gem path:nth-child(2){opacity:.8}}
+.ld-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ld-shade{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(6,61,53,.45),rgba(6,61,53,.82))}
+.ld-in{position:relative;z-index:2}
+.ld-logo{position:relative;width:92px;height:92px;margin:0 auto 24px}
+.ld-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ld-logo-dim{opacity:.18;filter:grayscale(1)}
+.ld-logo-fill{clip-path:inset(calc((1 - var(--p,0))*100%) 0 0 0);filter:drop-shadow(0 0 16px rgba(201,169,110,.5))}
+.ld-logo img{
+  mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,#000 58%,transparent 100%);
+  mask-image:radial-gradient(ellipse 72% 62% at 50% 50%,#000 58%,transparent 100%);
+}
+.ld-logo-fill{filter:none}
+.ld-logo-dim{display:none}
+.vall{text-align:center;margin-top:34px}
+.vall .btn{padding:16px 40px;font-size:16px}
+.ft-word{
+  background:linear-gradient(180deg,#FFFFFF 0%,#EAF5EF 55%,#C6E2D6 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  filter:drop-shadow(0 2px 0 rgba(6,61,53,.6)) drop-shadow(0 12px 28px rgba(6,61,53,.65));
+}
+.ic svg{display:none}
+.ft .sl{display:flex!important;align-items:center;gap:10px}
+.ft .sl svg{width:18px;height:18px;flex:none}
+
+</style>
+</head>
+<body class="ld-lock">
+    <div id="loader" aria-hidden="true">
+  <video class="ld-vid" src="images/qtm2ha.mp4" autoplay muted loop playsinline preload="auto"></video>
+  <div class="ld-shade"></div>
+  <div class="ld-in">
+  ...
+    <div class="ld-logo"><img class="ld-logo-dim" src="images/Prismatic Brilliant-Cut Diamond.png" alt=""><img class="ld-logo-fill" src="images/Prismatic Brilliant-Cut Diamond.png" alt=""></div>
+    <div class="ld-word"><span style="--i:0">L</span><span style="--i:1">U</span><span style="--i:2">M</span><span style="--i:3">E</span><span style="--i:4">I</span><span style="--i:5">R</span><span style="--i:6">A</span></div>
+    <div class="ld-tag">FINE JEWELRY</div>
+    <div class="ld-bar"><i id="ldBar"></i></div>
+    <div class="ld-num"><span id="ldNum">0</span><small>%</small></div>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><
+<symbol id="gem" viewBox="0 0 100 100"><path d="M28 24h44l18 22-40 44L10 46z" fill="var(--mint)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M10 46h80M28 24l22 22 22-22M50 46v44M30 46l20 44 20-44" fill="none" stroke="#fff" stroke-width="2" opacity=".85"/></symbol>
+<symbol id="ring" viewBox="0 0 100 100"><circle cx="50" cy="64" r="25" fill="none" stroke="var(--gold)" stroke-width="7"/><circle cx="50" cy="64" r="25" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5"/><use href="#gem" x="30" y="4" width="40" height="40"/></symbol>
+<symbol id="neck" viewBox="0 0 100 100"><path d="M8 14Q50 100 92 14" fill="none" stroke="var(--gold)" stroke-width="3"/><circle cx="30" cy="48" r="3" fill="#fff"/><circle cx="70" cy="48" r="3" fill="#fff"/><use href="#gem" x="34" y="56" width="32" height="32"/></symbol>
+<symbol id="ear" viewBox="0 0 100 100"><g fill="none" stroke="var(--gold)" stroke-width="3"><circle cx="28" cy="16" r="6"/><path d="M28 22v22"/><circle cx="72" cy="16" r="6"/><path d="M72 22v22"/></g><use href="#gem" x="14" y="42" width="28" height="44"/><use href="#gem" x="58" y="42" width="28" height="44"/></symbol>
+<symbol id="brace" viewBox="0 0 100 100"><ellipse cx="50" cy="52" rx="40" ry="22" fill="none" stroke="var(--gold)" stroke-width="6"/><g fill="var(--mint)" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="52" r="5"/><circle cx="24" cy="68" r="5"/><circle cx="50" cy="74" r="6"/><circle cx="76" cy="68" r="5"/><circle cx="88" cy="52" r="5"/></g><use href="#gem" x="38" y="22" width="24" height="24"/></symbol>
+<symbol id="pend" viewBox="0 0 100 100"><path d="M10 6Q50 40 90 6" fill="none" stroke="var(--gold)" stroke-width="3"/><circle cx="50" cy="62" r="26" fill="var(--gold)"/><circle cx="50" cy="62" r="20" fill="var(--em)"/><use href="#gem" x="36" y="48" width="28" height="28"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z"/></symbol>
+</defs>
+</svg>
+
+<header><div class="wrap nav">
+<a href="#home" class="logo"><img src="images/Prismatic Faceted Diamond Cutout.png" alt="">LUMEIRA</a>
+<nav class="links" id="links"><a href="#home">Əsas səhifə</a><a href="#collections">Məhsullarımız</a><a href="#about">Haqqımızda</a><a href="#journal">Kolleksiya</a><a href="#contact">Əlaqə</a></nav>
+<div class="ic"><svg viewBox="0 0 24 24" aria-label="Search"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><svg viewBox="0 0 24 24" aria-label="Favorites"><path d="M12 21s-8-5.5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 10c0 5.500-8 11-8 11z"/></svg><a class="btn" href="#collections">İndi kəşf et!</a></div>
+<button class="burger" id="bg" aria-label="Menu">☰</button>
+</div></header>
+
+<section class="hero2" id="home">
+<div class="mintblob" data-d="-24"></div>
+<!-- ŞƏKİL 1: sağdakı tünd fon şəkli (manekenli boyunbağı). src="" içinə yolu yaz -->
+<div class="pnl" data-d="-12"><img src="images/jewelery.avif" alt="Necklace on display bust"></div>
+<div class="wrap txt2">
+<div class="eyebrow rv">ELEGANT JEWELRY · EST. 2014</div>
+<h1 class="rv"><em>Lumeira</em> ilə<br>hər zaman parılda</h1>
+<p class="rv">Hər anınıza özəl parıltı qatacaq zinət əşyalarını kəşf edin.</p>
+<div class="hbtns rv"><a class="btn big" href="#collections">Kolleksiyamızla tanış ol! <span>→</span></a><a class="btn big pl" id="wv" href="#about"><i class="play"><svg viewBox="0 0 14 14"><path d="M3 1l10 6-10 6z"/></svg></i>Daha ətraflı izlə</a></div>
+</div>
+<div class="arch2" data-d="14">
+<!-- ŞƏKİL 2: tağ formalı model şəkli. src="" içinə yolu yaz -->
+<div class="ph"><img src="images/sirga.avif" alt="Model wearing gold earrings"></div>
+<div class="chip"><b>100%</b><span>Etik istehsal</span></div>
+</div>
+<img class="fl2" src="images/Prismatic Faceted Diamond Cutout.png" alt="" style="left:48vw;top:40%;width:60px;height:auto" data-d="46">
+<img class="fl2" src="images/Prismatic Faceted Diamond Cutout.png" alt="" style="left:83vw;top:30%;width:60px;height:auto" data-d="-54">
+<img class="fl2" src="images/Prismatic Faceted Diamond Cutout.png" alt="" style="left:84vw;bottom:12%;width:60px;height:auto" data-d="34">
+</section>
+
+<div class="wrap cats rv" id="cats">
+<a href="#collections" data-cat="rings" class="cat"><i><img src="images/rings222.webp" alt="Rings"></i>Üzük</a>
+<a href="#collections" data-cat="neck" class="cat"><i><img src="images/necklace.jpg" alt="Necklaces"></i>Boyunbağı</a>
+<a href="#collections" data-cat="ear" class="cat"><i><img src="images/earrings2.jpg" alt="Earrings"></i>Sırğa</a>
+<a href="#collections" data-cat="brace" class="cat"><i><img src="images/bracelet22.avif" alt="Bracelets"></i>Qolbaq</a>
+<a href="#collections" data-cat="pend" class="cat"><i><img src="images/piercing.avif" alt="piercing"></i>Pirsinq</a>
+</div>
+
+<section class="pad" id="collections"><div class="wrap">
+<div class="head rv"><h2>Hər detalda zəriflik</h2><p>Hər zövqə və hər özəl ana uyğun hazırlanmış, zəriflik və incəliyi özündə birləşdirən xüsusi zinət əşyaları kolleksiyası</p></div>
+<div id="cb" class="cbar"></div>
+<div id="cl"></div>
+</div></section>
+
+<section class="pad gal" id="journal"><div class="wrap">
+<div class="head rv"><h2>Lumeira Seçimləri</h2><p>Mövsümün ən gözəl rəngləri, zərif daşlar və gündəlik tərzinizə uyğun seçilmiş xüsusi zinət əşyaları.</p></div>
+<div class="mos">
+<div class="tile w rv" style="background:var(--gr)"><img src="images/uzuk.jpg" alt="Necklace on model" style="object-position:50% 100%;transform:scale(1.2) translateY(-16%)"></div>
+<div class="tile h rv" style="background:var(--gold)"><img src="images/neckklace.jpg" alt="Pendant on model"></div>
+<div class="tile rv" style="background:var(--mint)"><img src="images/pirsinq.jpg" alt="Earrings close-up" style="object-position:50% 100%;transform:scale(1.2) translateY(-12%)"></div>
+<div class="tile rv" style="background:var(--em)"><img src="images/braslet.jpg" alt="Ring close-up"></div>
+<div class="tile h rv" style="background:#EBDDBE"><img src="images/uzukk.jpg" alt="Bracelet on wrist"></div>
+<div class="tile w rv" style="background:var(--em)"><img src="images/pirsinqq.jpg" alt="Jewelry detail" style="object-position:50% 100%;transform:scale(1.2) translateY(-25%)" ></div>
+<div class="tile t7 rv" style="background:var(--gr)"><img src="images/sep.jpg" alt="Ring on hand"></div>
+</div></div></section>
+
+<section class="pad story" id="about"><div class="wrap sg">
+<div class="sph rv" data-d="8"><video id="vid" src="images/video1.mp4.MP4" controls muted loop playsinline preload="metadata"></video></div>
+<div class="rv"><h2>Zərifliyin İzi</h2>
+<p>Lumeira hər detalında sadəliyi və zərifliyi birləşdirən zinət əşyaları təqdim edir. Kolleksiyamızda gündəlik istifadə üçün incə modellərdən tutmuş xüsusi günlərdə seçiminiz olacaq fərqli dizaynlara qədər müxtəlif üslublar yer alır. Bizim üçün hər bir zinət əşyası insanın öz tərzini ifadə etməsinin gözəl bir yoludur.</p>
+<a class="btn g" href="#contact">Bizimlə əlaqə</a>
+<div class="stats"><div><b>10+</b><span>İl təcrübə</span></div><div><b>1K+</b><span>Razı müştəri</span></div><div><b>100%</b><span>Paslanmaz zinət</span></div></div></div>
+</div></section>
+
+<section class="pad moments"><div class="wrap">
+<div class="mom-head rv">
+<span class="eyebrow2">HƏR ZAMAN</span>
+<h2>HƏR AN ÜÇÜN<em> ZİNƏT ƏŞYALARI</em></h2>
+<p>Hər gününüzə uyğun zərif və fərqli modelləri kəşf edin. Gündəlik istifadədən xüsusi günlərə qədər, tərzinizi tamamlayan zinət əşyaları Lumeira kolleksiyasında.</p>
+</div>
+<div class="mom-grid">
+<a href="#collections" class="mom rv" style="--tone:#B7DCCF"><div class="mom-img"><svg><use href="#gem"/></svg><video src="images/zhse1i.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="mom-n">01</span></div><h3>Nişan</h3><p>Həyatınızın ən xüsusi sualı üçün təkqaş və çərçivəli qaş dizaynına malik üzüklər.</p></a>
+<a href="#collections" class="mom rv" style="--tone:#EBDDBE"><div class="mom-img"><svg><use href="#gem"/></svg><video src="images/79v5e4.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="mom-n">02</span></div><h3>Toy</h3><p>Bir-birini tamamlayan cüt üzüklər və sadə detallarla hazırlanmış, uzun illər istifadə üçün uyğun modellər.</p></a>
+<a href="#collections" class="mom rv" style="--tone:#9ED0C0"><div class="mom-img"><svg><use href="#gem"/></svg><video src="images/li9x7t.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="mom-n">03</span></div><h3>İldönümləri</h3><p>Birlikdə keçirdiyiniz illəri qeyd etmək üçün xüsusi boyunbağı, qolbaq və sırğa modelləri.</p></a>
+<a href="#collections" class="mom rv" style="--tone:#F1E8D6"><div class="mom-img"><svg><use href="#gem"/></svg><video src="images/as0k6q.mp4" autoplay muted loop playsinline preload="metadata"></video><span class="mom-n">04</span></div><h3>Adi günlər</h3><p>Sözlə ifadə edə bilmədiyiniz hissləri çatdırmaq üçün sevdiklərinizə özəl zinət əşyaları.</p></a>
+</div></div></section>
+
+<section class="pad faq" id="suallar"><div class="wrap">
+<div class="faq-head rv">
+<span class="eyebrow2">SUALLARINIZ VAR?</span>
+<h2>Ən Çox <em>Verilən Suallar</em></h2>
+<p>Zinət seçmək vacib qərardır. Ən çox soruşulanlara burada cavab veririk.</p>
+</div>
+<div class="faq-list">
+<details class="q rv"><summary>Niyə məhz Lumeira?<i>+</i></summary><div class="a">Kolleksiyamızda hər bir zinət əşyası dizaynına, görünüşünə və keyfiyyətinə görə diqqətlə seçilir. Gündəlik istifadə üçün rahat modellərdən xüsusi günlərə uyğun fərqli dizaynlara qədər geniş seçim təqdim edirik. Məqsədimiz uzun müddət istifadə edə biləcəyiniz zərif və keyfiyyətli məhsullar təqdim etməkdir.</div></details>
+<details class="q rv"><summary>Zinətlərin keyfiyyəti necə təmin olunur?<i>+</i></summary><div class="a">Məhsullarımız görünüşü, materialı və istifadə rahatlığına görə seçilir. Paslanmayan poladdan hazırlanan modellər gündəlik istifadə üçün nəzərdə tutulub. Hər sifariş göndərilməzdən əvvəl məhsulun xarici görünüşü və komplektliyi yoxlanılır.</div></details>
+<details class="q rv"><summary>Məhsullar gündəlik istifadə üçün uyğundurmu?<i>+</i></summary><div class="a">Bəli, kolleksiyamızdakı modellər gündəlik istifadə və müxtəlif geyim tərzləri ilə uyğunlaşdırmaq üçün nəzərdə tutulub. Sadə və rahat dizaynları ilə həm gündəlik, həm də xüsusi günlərdə istifadə edə bilərsiniz.</div></details>
+<details class="q rv"><summary>Zinətə necə qulluq etməliyəm?<i>+</i></summary><div class="a">Məhsulların görünüşünü uzun müddət qorumaq üçün su, ətir, krem və kimyəvi maddələrlə təmasını məhdudlaşdırın.</div></details>
+<details class="q rv"><summary>Üzüyün ölçüsünü seçmək və üzərinə yazı əlavə etdirmək mümkündür?<i>+</i></summary><div class="a">Bəli. Üzüklərimiz müxtəlif ölçülərdə mövcuddur. Həmçinin üzərilərinə ad, tarix və ya istədiyiniz qısa yazını həkk etdirmək mümkündür. Bunun üçün sifariş zamanı istəyinizi bizə bildirməyiniz kifayətdir.</div></details>
+</div></div></section>
+
+<footer><footer class="ft" id="contact">
+  <!-- Fon şəkli: aşağıda src-ə öz şəklini yaz -->
+  <img class="ft-bg" src="images/Pastel Mint Silk Waves with Golden Sparkles.png" alt="">
+  <div class="wrap ft-in">
+    <div class="ft-brand"><a href="#home" class="logo"><img src="images/Prismatic Faceted Diamond Cutout.png" alt="Lumeira">LUMEIRA</a>
+      
+      <h4>Sənin zinətin, sənin hekayən</h4>
+      <p>Lumeira zərif dizaynı və incə detalları ilə seçilən bijuteriya aksesuarlarını bir araya gətirir. Hər zövqə uyğun seçilmiş modellərlə gündəlik tərzinizə fərqli bir toxunuş qatın.</p>
+      <a class="btn" href="#collections">Kolleksiyalara bax</a>
+      <p class="cp">© 2026 Lumeira. Bütün hüquqlar qorunur.</p>
+    </div>
+    <div>
+      <h5>Menyu</h5>
+      <a href="#home">Əsas səhifə</a>
+      <a href="#collections">Məhsullar</a>
+      <a href="#about">Haqqımızda</a>
+      <a href="#journal">Kolleksiya</a>
+      <a href="#contact">Əlaqə</a>
+    </div>
+    <div>
+      <h5>Kolleksiyalar</h5>
+      <a href="#collections">Üzüklər</a>
+      <a href="#collections">Boyunbağılar</a>
+      <a href="#collections">Sırğalar</a>
+      <a href="#collections">Qolbaqlar</a>
+      <a href="#collections">Pirsinqlər</a>
+    </div>
+    <div>
+      <h5>Əlaqə</h5>
+      <a href="mailto:info@lumeira.az">info@lumeira.az</a>
+      <a href="tel:+994000000000">+994 55 789 34 56</a>
+      <a href="#contact">Bakı, Azərbaycan</a>
+      <a class="sl" href="https://instagram.com/SƏNİN-HESABIN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg>Instagram</a>
+<a class="sl" href="https://pinterest.com/SƏNİN-HESABIN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.162-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.401.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.354-.629-2.758-1.379l-.749 2.848c-.269 1.045-1.004 2.352-1.498 3.146 1.123.345 2.306.535 3.55.535 6.607 0 11.985-5.365 11.985-11.987C23.97 5.39 18.592.026 11.985.026L12.017 0z"/></svg>Pinterest</a>
+    </div>
+  </div>
+  <div class="ft-word" aria-hidden="true">Lumeira</div>
+</footer></footer>
+
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%3)*0.08+'s';io.observe(el)});
+document.getElementById('bg').onclick=function(){document.getElementById('links').classList.toggle('open')};
+document.querySelectorAll('#links a').forEach(function(a){a.onclick=function(){document.getElementById('links').classList.remove('open')}});
+/* Hər məhsul: [ad, təsvir, teqlər, şəkil yolu]. Şəkil yolunu 4-cü yerə yaz, məs. 'images/ring1.avif'. Hər növün 1-ci məhsulu "ən çox satılan"dır. */
+var CATS={rings:['Rings','ring'],neck:['Necklaces','neck'],ear:['Earrings','ear'],brace:['Bracelets','brace'],pend:['Pendants','pend']};
+var D={
+rings:[['Torpaq və Göy Üzükləri','Cilalanmış qızılı rəngli səth, isti ağac naxışı və firuzəyi zolaqla hazırlanmış cüt üzük. Fərqli və şəxsi üzük axtaran cütlüklər üçün.','Cütlük üzükləri,Firuzə,Ağac naxışı','images/rings12.webp'],[  'Halo Parıltısı',
+  'Sadə qızılı halqa üzərində yerləşən iri, parlaq daş ilə klassik və eleqant görünüş.',
+  'Halo, Minimalizm, Zəriflik','images/rings13.webp'],['Opal Zərifliyi', 'Rəngarəng parıltıya malik mərkəzi opal daşı, incə detalları və qızılı halqası ilə zərif görünüş yaradır.', 'Opal, Qızılı, Eleqant','images/rings14.webp'],['Safir Zərifliyi', 'Dərin mavi mərkəzi daşı və zərif qızılı halqası ilə vintage üslubunda hazırlanmış incə və eleqant dizayn.', 'Safir, Qızılı, Vintage','images/rings15.webp'],['Mavi Zəriflik', 'Dərin mavi, üçbucaq formalı mərkəzi daşı, qızılı yarpaq naxışları və parlaq daş detalları ilə fərqli və gözoxşayan dizayn.', 'Mavi Daş, Qızılı, Naxışlı','images/rings16.webp']],
+neck:[['Zümrüd Boyunbağı', 'Zərif qızılı zəncirlər və düzbucaqlı formalı tünd yaşıl daşı ilə minimal və eleqant görünüş', 'Zümrüd, Qızılı, Laylı Dizayn','images/necklace1.jpg'],['Zərif Çiçək Boyunbağı', 'İncə qızılı zənciri və zərif dördyarpaqlı çiçək formalı kulonu ilə minimal və eleqant görünüş', 'Laylı Dizayn, Qızılı, Gündəlik','images/boyun.webp'],['Kristal Daşlı Boyunbağı','Zərif zəncir üzərində parlaq, düzbucaqlı formalı şəffaf kristal daş.','Kristal daş,Minimalist dizayn,Zərif aksesuar','images/boyun1.avif'],['Zərif Düyünlü Boyunbağı','Dəri üzərində incə və eleqant görünüş yaradan, xırda halqalı zəncir dizaynlı boyunbağı.','Minimalist,Zərif dizayn,Gündəlik aksesuar','images/necklace4.avif'],['Ulduz Naxışlı Boyunbağı','Zərif zəncir üzərində parlaq daşlarla bəzədilmiş, incə və fərqli dizayna malik boyunbağı.','Parlaq daşlar,Ulduz dizaynı,Zərif aksesuar','images/boyun2.jpg']],
+ear:[['Mirvari Damla Sırğalar','Çiçək formalı qaş detalları və mirvari asqıları ilə zərif sallanan sırğalar.','Sallanan,Mirvari,Qızılı rəng','images/earrings1.avif'],['Çiçək Formalı Qaşlı Sırğalar','Ağ dekorativ qaşlar və mirvari detalları ilə hazırlanmış çiçək formalı sırğalar.','Çiçək dizaynı,Qaş detalları,Gündəlik və ziyafət','images/earrings22.webp'],['Mirvari Zərifliyi','Parlaq daşlarla bəzədilmiş, mirvari detalları ilə incəlik və zəriflik yaradan sırğalar.','Halqa,Mirvari,Zərif','images/earrings3.webp'],['Qızılı Şəlalə','Zərif sallanan forması və parlaq daş detalları ilə xüsusi anlarınıza dəbdəbə qatın.','Sallanan,Qızılı,Ziyafət','images/earrings4.avif'],['Zümrüd Çiçəyi','Zümrüd yaşıl daşlar və parlaq kristallarla bəzədilmiş, çiçək formasında zərif sırğalar.','Sancaq,Zümrüd,Klassik','images/earrings5.avif']],
+brace:[['Tennis bilərzik','Zərif detalları və incə parıltısı ilə gündəlik görünüşünə eleqant toxunuş qatır.','Tennis,Parlaq detallar,Zərif dizayn','images/brace11.webp'],['Qızılı bilərzik','Qızılı tonları və mirvari detalları ilə seçilən bu bilərzik sadə kombinlərə belə xüsusi görünüş qazandırır.','Mirvari detalları,Qızılı ton,Minimal zəriflik','images/brace2.avif'],['Zümrüd qaşlı bilərzik','Kiçik yaşıl daşlarla tamamlanan zərif zəncir dizaynı biləyinə incə və fərqli bir görünüş bəxş edir.','Zümrüd rəngi,Zəncir dizaynı,Qızılı ton','images/brace333.webp'],['Asqılı detallı bilərzik','Üç kiçik asqı detalı ilə fərqlənən bu incə bilərzik gündəlik tərzinə zəriflik və incə parıltı qatır.','Zərif asqılar,Qızılı ton,Hədiyyə üçün ideal','images/brace4.avif'],['Zərif qızılı manjet bilərzik','Minimalist forması, incə işləmələri və mərkəzindəki parlaq daşı ilə seçilən bu bilərzik görünüşünə eleqant və fərqli toxunuş əlavə edir.','Açıq dizayn,Parlaq daş,Qızılı ton','images/brace5.avif']],
+pend:[['Qızılı medalyon sırğa','Mərkəzində parlaq daş yerləşən bu zərif qızılı sırğa incə detalları ilə qulağında diqqətçəkən və eleqant görünüş yaradır.','Medalyon dizaynı,Parlaq daş,Qızılı ton','images/pend1.jpg'],['Çiçək formalı sırğa','Üç kiçik çiçək detalının bir araya gəldiyi bu zərif sırğa gündəlik tərzinə incəlik və romantik görünüş qatır.','Çiçək dizaynı,Parlaq detallar,Zərif görünüş','images/pend22.webp'],['Ulduz qaşlı burun pirsinqi','Ulduz kəsimli parlaq daşı ilə seçilən bu zərif burun pirsinqi sadə görünüşə incə və gözoxşayan detal əlavə edir.','Ulduz kəsimi,Parlaq daş,Minimal dizayn','images/pend3.webp'],['Ürək formalı burun halqası','Ürək formasından ilhamlanan incə dizaynı və parlaq detalları ilə bu burun halqası fərdi tərzini tamamlayan zərif aksesuardır.','Ürək dizaynı,Zərif parıltı,Qızılı ton','images/pend4.webp'],['Ay işığı sırğası','İşığı əks etdirən parlaq səthi və zərif forması ilə seçilən bu sırğa gündəlik görünüşünə sadə, lakin diqqətçəkən bir toxunuş əlavə edir.','Minimal dizayn,Parlaq səth,Gündəlik istifadə','images/pend5.jpg']]};
+var cur=null,cl=document.getElementById('cl'),cb=document.getElementById('cb');
+function row(c,it,cls){var s=it[3]?'<img src="'+it[3]+'" alt="'+it[0]+'">':'<svg><use href="#'+CATS[c][1]+'"/></svg>';return '<div class="col '+cls+' rv"><div class="art">'+s+'</div><div class="txt"><h3>'+it[0]+'</h3><p>'+it[1]+'</p><div class="tags">'+it[2].split(',').map(function(t){return '<span>'+t+'</span>'}).join('')+'</div></div></div>'}
+function show(c){cur=c;var h='',ks=Object.keys(CATS);
+if(c){D[c].forEach(function(it,i){h+=row(c,it,'c'+(i%4+1))})}else{ks.forEach(function(k,i){h+=row(k,D[k][0],'c'+[1,2,3,4,1][i])})}
+var PG={rings:'rings.html',neck:'necklaces.html',ear:'earrings.html',brace:'bracelets.html',pend:'pendants.html'};
+
+var PG={rings:'rings.html',neck:'necklaces.html',ear:'earrings.html',brace:'bracelets.html',pend:'pendants.html'};
+if(c){h+='<div class="vall"><a class="btn" href="'+PG[c]+'">Hamısına bax →</a></div>'}
+cl.innerHTML=h;
+cb.innerHTML=c?'<b>'+CATS[c][0]+'</b><span>5 pieces</span><button class="btn o" id="all">Ən çox satılanları göstər</button>':'<b>Ən çox satılanlar</b><span></span>';
+var a=document.getElementById('all');if(a)a.onclick=function(){show(null)};
+document.querySelectorAll('.cat').forEach(function(e){e.classList.toggle('on',!!c&&e.dataset.cat===c)});
+cl.querySelectorAll('.rv').forEach(function(e,i){e.style.transitionDelay=i*0.06+'s';io.observe(e)})}
+document.querySelectorAll('.cat').forEach(function(a){a.onclick=function(e){e.preventDefault();show(cur===this.dataset.cat?null:this.dataset.cat);document.getElementById('collections').scrollIntoView({behavior:'smooth'})}});
+var q=new URLSearchParams(location.search).get('c');
+show(q&&CATS[q]?q:null);
+document.getElementById('wv').onclick=function(e){e.preventDefault();document.getElementById('about').scrollIntoView({behavior:'smooth'});var v=document.getElementById('vid');setTimeout(function(){v.play()},700)};
+var ds=document.querySelectorAll('[data-d]');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+addEventListener('mousemove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+ds.forEach(function(el){var d=+el.dataset.d;el.style.translate=(x*d)+'px '+(y*d)+'px'})});}
+
+var vid=document.getElementById('vid');
+if(vid){var vo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){vid.play().catch(function(){})}else{vid.pause()}})},{threshold:0.5});vo.observe(vid);}
+document.querySelectorAll('.q').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('.q').forEach(function(o){if(o!==d)o.open=false})})});
+(function(){
+var L=document.getElementById('loader'),n=document.getElementById('ldNum'),b=document.getElementById('ldBar');
+if(!L)return;
+var start=performance.now(),dur=2600,loaded=document.readyState==='complete',val=0,fin=false;
+addEventListener('load',function(){loaded=true});
+function end(){if(fin)return;fin=true;setTimeout(function(){L.classList.add('done');document.body.classList.remove('ld-lock');setTimeout(function(){L.style.display='none'},1100)},350)}
+function tick(t){var p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,3),target=Math.round(e*100);if(!loaded&&target>99)target=99;val=Math.max(val,target);n.textContent=val;b.style.transform='scaleX('+val/100+')';L.style.setProperty('--p',val/100);if(val<100)requestAnimationFrame(tick);else end()}
+requestAnimationFrame(tick);
+setTimeout(end,9000);
+})();
+</script>
+<script>
+(function(){
+var L=document.getElementById('loader'),n=document.getElementById('ldNum'),b=document.getElementById('ldBar');
+if(!L)return;
+var start=performance.now(),dur=2600,loaded=document.readyState==='complete',val=0,fin=false;
+addEventListener('load',function(){loaded=true});
+function end(){if(fin)return;fin=true;setTimeout(function(){L.classList.add('done');document.body.classList.remove('ld-lock');setTimeout(function(){L.style.display='none'},1100)},350)}
+function tick(t){var p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,3),target=Math.round(e*100);if(!loaded&&target>99)target=99;val=Math.max(val,target);n.textContent=val;b.style.transform='scaleX('+val/100+')';if(val<100)requestAnimationFrame(tick);else end()}
+requestAnimationFrame(tick);
+setTimeout(end,9000);
+})();
+</script>
+</body>
+</html>
